@@ -1,11 +1,11 @@
-# learn-robinhood-chain
+# learn-robinhood-chain: a developer course for building on Robinhood Chain
 
 <!-- three.ws:badges -->
 [![GitHub stars](https://img.shields.io/github/stars/nirholas/learn-robinhood-chain?style=flat&logo=github)](https://github.com/nirholas/learn-robinhood-chain/stargazers) [![Last commit](https://img.shields.io/github/last-commit/nirholas/learn-robinhood-chain?style=flat)](https://github.com/nirholas/learn-robinhood-chain/commits) [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat)](https://github.com/nirholas/learn-robinhood-chain/pulls) [![AI agent friendly](https://img.shields.io/badge/AI%20agents-AGENTS.md%20%2B%20llms.txt-6d5dfc?style=flat)](https://github.com/nirholas/learn-robinhood-chain/blob/HEAD/AGENTS.md)
 <!-- /three.ws:badges -->
 
 
-**The definitive learning site for building on [Robinhood Chain](https://docs.robinhood.com/chain/) (chain ID 4663).**
+**learn-robinhood-chain is a static tutorial site (npm package name `learn-robinhood-chain`, private, not published) that teaches developers to build on [Robinhood Chain](https://docs.robinhood.com/chain/) (chain ID 4663), from a first RPC read with viem to a deployed autonomous agent.**
 
 Twelve tutorials, zero to shipping an autonomous agent, every one of them performed on real mainnet/testnet data during the build — not described secondhand. Static site, self-contained, no CDN dependencies, deploys to GitHub Pages from `docs/`.
 
@@ -23,7 +23,7 @@ Every tutorial ends with a **"What you built"** recap and a **Troubleshooting** 
 
 ## Prerequisites
 
-- [Node.js](https://nodejs.org) ≥ 20 and a terminal.
+- [Node.js](https://nodejs.org) 22.20+ or 24.5+ (the `engines` range in `package.json`) and a terminal.
 - Any code editor.
 - Comfort reading TypeScript/JavaScript and basic `bigint` arithmetic (Tutorial 3 explains the one gotcha this course cares about).
 - A wallet you control, for the tutorials with a write step (6, 8, 10, 11) — testnet funds are enough; no mainnet capital is required to complete the course.
@@ -87,6 +87,40 @@ npm run serve    # serves the already-built docs/ folder
 - Every command shown was actually run; every output block is a real, unedited capture (or is explicitly labeled otherwise).
 - Where something couldn't be verified in the build environment — a testnet write blocked on the browser-gated faucet, an unverified factory ABI — the tutorial says so plainly, with the specific reason, rather than presenting untested code as proven.
 - If testing surfaces a real bug (Tutorial 8's payment-verification example did), the tutorial documents the bug and the fix, not just the fixed version — that's more useful than a tutorial that never shows what wrong looks like.
+
+## FAQ
+
+### What is learn-robinhood-chain?
+
+A course of twelve tutorials, rendered by a small static site generator (`build.mjs`) from the Markdown in `content/` into `docs/`, which GitHub Pages serves at <https://nirholas.github.io/learn-robinhood-chain/>. It covers Robinhood Chain (mainnet chain ID 4663, testnet 46630): reading the chain, Stock Token pricing, swaps, launchpad and sequencer streaming, x402 payments in USDG, MCP servers, a paper-mode trading agent and deployment.
+
+### Which libraries do the tutorials use?
+
+The [`hoodchain`](https://github.com/nirholas/robinhood-chain-sdk) TypeScript SDK (repo `robinhood-chain-sdk`, npm `hoodchain`) on top of [viem](https://viem.sh). The landing-page ticker (`assets/ticker.js`) is the exception: raw JSON-RPC over `fetch` with no dependencies.
+
+### Do I need a wallet or funds?
+
+Not to read the chain. Tutorials 6, 8, 10 and 11 have a write step and need a wallet you control; testnet funds are enough and no mainnet capital is required to finish the course.
+
+### Which Node.js version do I need?
+
+22.20+ or 24.5+, the `engines` range in `package.json`. Tutorial 7 adds that the sequencer firehose uses the global `WebSocket` on Node 22 and later, and needs the optional `ws` package on older Node.
+
+### How do I run the site locally?
+
+`npm install`, then `npm run dev`. That builds `content/` into `docs/` and serves it at <http://localhost:4173> with `serve.mjs`. `npm run build` only builds, and `npm run serve` only serves.
+
+### Are the code samples actually tested?
+
+The honesty standard above applies: samples were run against Robinhood Chain before they were written down, outputs are real captures, and anything that could not be verified (for example a testnet write blocked on the browser-gated faucet) is labeled with the reason. There is no automated test suite in this repository; the generator is the only code, and `npm run build` is its check.
+
+### How is the site built and deployed?
+
+GitHub Pages serves the committed `docs/` folder from the `main` branch (legacy branch deploy, no GitHub Actions). `docs/` is generated, including `sitemap.xml` and `llms.txt`, so edit `content/`, `content/meta.json`, `assets/` or `build.mjs` and run `npm run build` before committing.
+
+### How do I add or fix a tutorial?
+
+Add `content/NN-your-slug.md`, add its entry to `content/meta.json`, run `npm run build`, and open an issue or pull request. See "Adding a tutorial" above.
 
 ## One-time GitHub Pages setup
 

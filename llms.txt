@@ -1,8 +1,14 @@
 # learn-robinhood-chain
 
-> The definitive learning site for Robinhood Chain: from your first RPC read to shipping an autonomous agent. Every tutorial verified on-chain.
+> learn-robinhood-chain is a static tutorial site that teaches developers to build on Robinhood Chain (chain ID 4663), from a first RPC read with viem to a deployed autonomous agent.
 
-learn-robinhood-chain is an open-source repository by nirholas, part of the three.ws ecosystem.
+learn-robinhood-chain is a repository by nirholas, part of the three.ws ecosystem.
+
+## Site
+
+- [Live course](https://nirholas.github.io/learn-robinhood-chain/): twelve tutorials, from your first RPC read to an autonomous agent
+- [Site llms.txt](https://nirholas.github.io/learn-robinhood-chain/llms.txt): every tutorial with its URL and summary
+- [FAQ](https://github.com/nirholas/learn-robinhood-chain/blob/HEAD/README.md#faq)
 
 ## Docs
 
