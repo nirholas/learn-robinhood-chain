@@ -4,13 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portfolio tracker done right · Learn Robinhood Chain</title>
-<meta name="description" content="Value any address's Stock Token holdings in one multicall — and understand exactly why a naive tracker reports the wrong number after a split.">
+<meta name="description" content="Value any address's Stock Token holdings in one multicall, and understand exactly why a naive tracker reports the wrong number after a split.">
 <meta property="og:title" content="Portfolio tracker done right · Learn Robinhood Chain">
-<meta property="og:description" content="Value any address's Stock Token holdings in one multicall — and understand exactly why a naive tracker reports the wrong number after a split.">
+<meta property="og:description" content="Value any address's Stock Token holdings in one multicall, and understand exactly why a naive tracker reports the wrong number after a split.">
 <meta property="og:type" content="article">
 <meta name="theme-color" content="#0b0d10">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300c805'/%3E%3Cpath d='M9 22V10h4.4c2.6 0 4.2 1.4 4.2 3.7 0 1.7-.9 2.9-2.4 3.4l2.9 4.9h-2.8l-2.5-4.4h-1.4V22H9zm2.4-6.3h1.8c1.2 0 1.9-.6 1.9-1.7s-.7-1.7-1.9-1.7h-1.8v3.4z' fill='%23000'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/styles.css">
+<link rel="canonical" href="https://nirholas.github.io/learn-robinhood-chain/05-portfolio-tracker/">
+<meta property="og:url" content="https://nirholas.github.io/learn-robinhood-chain/05-portfolio-tracker/">
+<meta property="og:site_name" content="Learn Robinhood Chain">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Portfolio tracker done right · Learn Robinhood Chain">
+<meta name="twitter:description" content="Value any address's Stock Token holdings in one multicall, and understand exactly why a naive tracker reports the wrong number after a split.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Portfolio tracker done right","description":"Value any address's Stock Token holdings in one multicall, and understand exactly why a naive tracker reports the wrong number after a split.","url":"https://nirholas.github.io/learn-robinhood-chain/05-portfolio-tracker/","inLanguage":"en","proficiencyLevel":"Beginner","timeRequired":"PT15M","author":{"@type":"Person","name":"nirholas","url":"https://github.com/nirholas"},"isPartOf":{"@type":"Course","name":"Learn Robinhood Chain","url":"https://nirholas.github.io/learn-robinhood-chain/"}}</script>
 <link rel="stylesheet" href="../assets/hljs.css">
 </head>
 <body class="page-doc">
@@ -51,7 +58,7 @@
       </div>
     </header>
     <aside class="whatbuild"><p class="whatbuild-title">What you'll build</p><p>A portfolio valuation tool that is correct after corporate actions, cross-checked against the token&#39;s own on-chain share accounting.</p></aside>
-    <aside class="prereq"><p class="prereq-title">Prerequisites</p><ul><li><a href="../03-stock-tokens-explained/">Tutorial 3</a> — the multiplier trap</li><li>Node ≥ 20</li></ul></aside>
+    <aside class="prereq"><p class="prereq-title">Prerequisites</p><ul><li><a href="../03-stock-tokens-explained/">Tutorial 3</a> — the multiplier trap</li><li>Node 22.20+ or 24.5+</li></ul></aside>
     <div class="doc-body"><p>Every wallet tracker on every chain does the same thing: enumerate token balances, price them, sum them. On Robinhood Chain, that naive recipe is wrong twice — once from the multiplier trap (Tutorial 3), and once from the sheer number of round trips a naive implementation makes. This tutorial builds the tracker correctly: one multicall sweep, multiplier-correct valuation, and an honest treatment of holdings that can&#39;t be priced.</p>
 <h2 id="why-quotjust-loop-and-call-balanceofquot-doesn39t-scale"><a class="anchor" href="#why-quotjust-loop-and-call-balanceofquot-doesn39t-scale" aria-label="Link to this section">#</a>Why &quot;just loop and call balanceOf&quot; doesn&#39;t scale</h2><p>There are 95 Stock Tokens in the registry. A naive tracker does:</p>
 <figure class="code-block" data-lang="TypeScript"><figcaption><span class="code-lang">TypeScript</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></figcaption><pre><code class="hljs language-typescript"><span class="hljs-keyword">for</span> (<span class="hljs-keyword">const</span> token <span class="hljs-keyword">of</span> tokens) {

@@ -11,6 +11,13 @@
 <meta name="theme-color" content="#0b0d10">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300c805'/%3E%3Cpath d='M9 22V10h4.4c2.6 0 4.2 1.4 4.2 3.7 0 1.7-.9 2.9-2.4 3.4l2.9 4.9h-2.8l-2.5-4.4h-1.4V22H9zm2.4-6.3h1.8c1.2 0 1.9-.6 1.9-1.7s-.7-1.7-1.9-1.7h-1.8v3.4z' fill='%23000'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/styles.css">
+<link rel="canonical" href="https://nirholas.github.io/learn-robinhood-chain/04-live-price-ticker/">
+<meta property="og:url" content="https://nirholas.github.io/learn-robinhood-chain/04-live-price-ticker/">
+<meta property="og:site_name" content="Learn Robinhood Chain">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Your first app: a live price ticker · Learn Robinhood Chain">
+<meta name="twitter:description" content="Build a terminal price ticker that streams multiplier-adjusted Chainlink quotes for any Stock Token, with staleness handling done right.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Your first app: a live price ticker","description":"Build a terminal price ticker that streams multiplier-adjusted Chainlink quotes for any Stock Token, with staleness handling done right.","url":"https://nirholas.github.io/learn-robinhood-chain/04-live-price-ticker/","inLanguage":"en","proficiencyLevel":"Beginner","timeRequired":"PT15M","author":{"@type":"Person","name":"nirholas","url":"https://github.com/nirholas"},"isPartOf":{"@type":"Course","name":"Learn Robinhood Chain","url":"https://nirholas.github.io/learn-robinhood-chain/"}}</script>
 <link rel="stylesheet" href="../assets/hljs.css">
 </head>
 <body class="page-doc">
@@ -51,7 +58,7 @@
       </div>
     </header>
     <aside class="whatbuild"><p class="whatbuild-title">What you'll build</p><p>A live-updating terminal ticker for AAPL, TSLA, NVDA and SPY — real prices, refreshing on an interval.</p></aside>
-    <aside class="prereq"><p class="prereq-title">Prerequisites</p><ul><li><a href="../03-stock-tokens-explained/">Tutorial 3</a> — you understand feeds and multipliers</li><li>Node ≥ 20</li></ul></aside>
+    <aside class="prereq"><p class="prereq-title">Prerequisites</p><ul><li><a href="../03-stock-tokens-explained/">Tutorial 3</a> — you understand feeds and multipliers</li><li>Node 22.20+ or 24.5+</li></ul></aside>
     <div class="doc-body"><p>Time to build something that runs. A live price ticker is the &quot;hello world&quot; of market data: it reads prices, formats them, and refreshes. By the end you&#39;ll have a terminal that streams multiplier-adjusted Chainlink quotes for any Stock Token — and you&#39;ll have handled the two things beginners skip, staleness and unpriced tokens.</p>
 <h2 id="the-naive-version-and-why-we-won39t-ship-it"><a class="anchor" href="#the-naive-version-and-why-we-won39t-ship-it" aria-label="Link to this section">#</a>The naive version (and why we won&#39;t ship it)</h2><p>You <em>could</em> read a Chainlink feed directly and print the answer:</p>
 <figure class="code-block" data-lang="TypeScript"><figcaption><span class="code-lang">TypeScript</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></figcaption><pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> { createHoodClient } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;hoodchain&#x27;</span>

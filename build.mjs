@@ -24,6 +24,7 @@ const SITE = {
   title: 'Learn Robinhood Chain',
   tagline: 'From zero to shipping an autonomous agent on Robinhood Chain.',
   repo: 'https://github.com/nirholas/learn-robinhood-chain',
+  url: 'https://nirholas.github.io/learn-robinhood-chain/',
   author: 'nirholas',
   authorUrl: 'https://x.com/nichxbt',
   home: 'https://three.ws',
@@ -192,8 +193,22 @@ function buildYouBox(what) {
   return `<aside class="whatbuild"><p class="whatbuild-title">What you'll build</p><p>${marked.parseInline(what)}</p></aside>`
 }
 
+function jsonLdScript(data) {
+  return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`
+}
+
 function shell(opts) {
-  const { title, description, bodyClass, main, currentSlug, pages, extraHead = '', extraScripts = [] } = opts
+  const { title, description, bodyClass, main, currentSlug, pages, extraHead = '', extraScripts = [], canonicalPath, ogType = 'article', jsonLd = [] } = opts
+  const canonical = SITE.url + canonicalPath
+  const seoHead = [
+    `<link rel="canonical" href="${escapeHtml(canonical)}">`,
+    `<meta property="og:url" content="${escapeHtml(canonical)}">`,
+    `<meta property="og:site_name" content="${escapeHtml(SITE.title)}">`,
+    `<meta name="twitter:card" content="summary">`,
+    `<meta name="twitter:title" content="${escapeHtml(title)}">`,
+    `<meta name="twitter:description" content="${escapeHtml(description)}">`,
+    ...jsonLd.map(jsonLdScript),
+  ].join('\n')
   const nav = navList(pages, currentSlug)
   const scripts = ['app.js', ...extraScripts].map((s) => `<script defer src="${assetHref(currentSlug, s)}"></script>`).join('')
   const homeHref = currentSlug === null ? './' : '../'
@@ -206,10 +221,11 @@ function shell(opts) {
 <meta name="description" content="${escapeHtml(description)}">
 <meta property="og:title" content="${escapeHtml(title)}">
 <meta property="og:description" content="${escapeHtml(description)}">
-<meta property="og:type" content="article">
+<meta property="og:type" content="${ogType}">
 <meta name="theme-color" content="#0b0d10">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300c805'/%3E%3Cpath d='M9 22V10h4.4c2.6 0 4.2 1.4 4.2 3.7 0 1.7-.9 2.9-2.4 3.4l2.9 4.9h-2.8l-2.5-4.4h-1.4V22H9zm2.4-6.3h1.8c1.2 0 1.9-.6 1.9-1.7s-.7-1.7-1.9-1.7h-1.8v3.4z' fill='%23000'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="${assetHref(currentSlug, 'styles.css')}">
+${seoHead}
 ${extraHead}
 </head>
 <body class="${bodyClass}">
@@ -288,7 +304,7 @@ function landingMain(pages) {
     <div class="hero-inner">
       <p class="eyebrow">Chain ID 4663 · Arbitrum Orbit L2 · ETH gas · ~100ms blocks</p>
       <h1>Build on <span class="grad">Robinhood Chain</span>.</h1>
-      <p class="lede">${escapeHtml(SITE.tagline)} Twelve tutorials, each performed on-chain, from your first RPC read to a live autonomous agent — built on the open-source <a href="https://github.com/nirholas/robinhood-chain-sdk">hoodchain</a> SDK.</p>
+      <p class="lede">${escapeHtml(SITE.tagline)} Twelve tutorials, each performed on-chain, from your first RPC read to a live autonomous agent, built on the open-source <a href="https://github.com/nirholas/robinhood-chain-sdk">hoodchain</a> SDK.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="01-what-is-robinhood-chain/">Start learning</a>
         <a class="btn btn-ghost" href="04-live-price-ticker/">Jump to code</a>
@@ -310,6 +326,7 @@ function landingMain(pages) {
     <p class="progress-line"><span id="progress-count">0</span> of ${pages.length} completed · progress is saved in your browser</p>
     ${cards}
   </div>
+  ${faqHtml()}
   <footer class="site-footer">
     <p>Built by <a href="${SITE.authorUrl}" target="_blank" rel="noopener noreferrer">${SITE.author}</a> · <a href="${SITE.home}" target="_blank" rel="noopener noreferrer">three.ws</a></p>
     <p class="disclaimer">Educational material. Stock Tokens are tokenized debt securities (issuer: Robinhood Assets (Jersey) Ltd) and may not be offered, sold, or delivered to US persons. Nothing here is financial advice.</p>
@@ -364,6 +381,123 @@ function plainText(html) {
     .trim()
 }
 
+/* ---------- search and answer-engine metadata ------------------------------ */
+
+const LANDING_TITLE = 'Learn Robinhood Chain: build on chain ID 4663, from a first RPC read to an autonomous agent'
+const LANDING_DESCRIPTION =
+  'Learn Robinhood Chain is a twelve-tutorial course for developers: read the chain with viem, price Stock Tokens, swap, take x402 payments in USDG, expose MCP tools and ship an agent.'
+
+const FAQ = [
+  {
+    q: 'What is Learn Robinhood Chain?',
+    a: 'A static course of twelve tutorials for developers building on Robinhood Chain (chain ID 4663). It starts with a first RPC read and ends with a deployed autonomous agent. Every tutorial is built on the open-source hoodchain TypeScript SDK and viem.',
+  },
+  {
+    q: 'Do I need a wallet or any funds to follow it?',
+    a: 'No for reading the chain. Tutorials 6, 8, 10 and 11 have a write step and need a wallet you control, and testnet funds are enough. No mainnet capital is required to complete the course.',
+  },
+  {
+    q: 'Which Node.js version does it need?',
+    a: 'Node.js 22.20 or newer, or 24.5 or newer. That is the engines range this repository declares. The published hoodchain SDK itself declares Node 20 or newer, and Tutorial 7 notes that the sequencer firehose needs the global WebSocket on Node 22 or the ws package on older Node.',
+  },
+  {
+    q: 'What are the Robinhood Chain network details?',
+    a: 'Mainnet is chain ID 4663 with public RPC https://rpc.mainnet.chain.robinhood.com. Testnet is chain ID 46630 with public RPC https://rpc.testnet.chain.robinhood.com. Tutorial 2 shows how to add either network to a wallet.',
+  },
+  {
+    q: 'Are the code samples tested?',
+    a: 'The samples were run against Robinhood Chain before they were written down, and output blocks are real captures. Where something could not be verified, for example a testnet write blocked on the browser-gated faucet, the tutorial says so and gives the reason.',
+  },
+  {
+    q: 'Does the site load anything from a CDN?',
+    a: 'No. The markdown renderer and syntax highlighter run at build time only. The pages ship hand-written CSS and vanilla JavaScript, and search runs offline against a build-time index. The landing page ticker makes JSON-RPC calls from your browser to the public RPC.',
+  },
+]
+
+function faqJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  }
+}
+
+function faqHtml() {
+  const items = FAQ.map((f) => `<div class="faq-item"><h3>${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p></div>`).join('\n    ')
+  return `<section class="faq" id="faq" aria-labelledby="faq-h">
+    <h2 class="section-h" id="faq-h">Frequently asked questions</h2>
+    ${items}
+  </section>`
+}
+
+function isoDuration(time) {
+  const m = /^(\d+)\s*min/.exec(time || '')
+  return m ? `PT${m[1]}M` : undefined
+}
+
+function authorLd() {
+  return { '@type': 'Person', name: SITE.author, url: 'https://github.com/nirholas' }
+}
+
+function courseRef() {
+  return { '@type': 'Course', name: SITE.title, url: SITE.url }
+}
+
+function tutorialJsonLd(page) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: page.title,
+    description: page.description,
+    url: `${SITE.url}${page.slug}/`,
+    inLanguage: 'en',
+    proficiencyLevel: 'Beginner',
+    timeRequired: isoDuration(page.time),
+    author: authorLd(),
+    isPartOf: courseRef(),
+  }
+}
+
+function landingJsonLd(pages) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Course',
+    name: SITE.title,
+    description: LANDING_DESCRIPTION,
+    url: SITE.url,
+    inLanguage: 'en',
+    provider: authorLd(),
+    hasPart: pages.map((p) => ({ '@type': 'TechArticle', headline: p.title, url: `${SITE.url}${p.slug}/` })),
+  }
+}
+
+function sitemapXml(pages) {
+  const urls = [SITE.url, ...pages.map((p) => `${SITE.url}${p.slug}/`)]
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
+    .map((u) => `  <url><loc>${escapeHtml(u)}</loc></url>`)
+    .join('\n')}\n</urlset>\n`
+}
+
+function llmsTxt(pages) {
+  const lines = [
+    `# ${SITE.title}`,
+    '',
+    `> ${LANDING_DESCRIPTION} Built on the hoodchain TypeScript SDK and viem. Mainnet chain ID ${SITE.chainId}, public RPC ${SITE.rpc}.`,
+    '',
+    '## Tutorials',
+    '',
+    ...pages.map((p) => `- [${p.index}. ${p.title}](${SITE.url}${p.slug}/): ${p.description} (${p.time})`),
+    '',
+    '## Source',
+    '',
+    `- [Repository](${SITE.repo}): markdown in content/, generator in build.mjs`,
+    `- [AGENTS.md](${SITE.repo}/blob/main/AGENTS.md)`,
+    '- [hoodchain SDK](https://github.com/nirholas/robinhood-chain-sdk)',
+    '',
+  ]
+  return lines.join('\n')
+}
+
 /* ---------- build ---------------------------------------------------------- */
 
 async function main() {
@@ -402,6 +536,9 @@ async function main() {
       pages,
       extraHead: `<link rel="stylesheet" href="../assets/hljs.css">`,
       extraScripts: ['search.js'],
+      canonicalPath: `${page.slug}/`,
+      ogType: 'article',
+      jsonLd: [tutorialJsonLd(page)],
     })
     await fs.mkdir(path.join(OUT, page.slug), { recursive: true })
     await fs.writeFile(path.join(OUT, page.slug, 'index.html'), html)
@@ -419,14 +556,17 @@ async function main() {
 
   // landing
   const landing = shell({
-    title: `${SITE.title} — ${SITE.tagline}`,
-    description: SITE.tagline + ' Twelve on-chain-verified tutorials for building on Robinhood Chain (chain ID 4663).',
+    title: LANDING_TITLE,
+    description: LANDING_DESCRIPTION,
     bodyClass: 'page-home',
     main: landingMain(pages),
     currentSlug: null,
     pages,
     extraHead: '',
     extraScripts: ['ticker.js', 'search.js'],
+    canonicalPath: '',
+    ogType: 'website',
+    jsonLd: [landingJsonLd(pages), faqJsonLd()],
   })
   await fs.writeFile(path.join(OUT, 'index.html'), landing)
 
@@ -437,6 +577,8 @@ async function main() {
     JSON.stringify(pages.map((p) => ({ slug: p.slug, title: p.title, index: p.index }))),
   )
   await fs.writeFile(path.join(OUT, '.nojekyll'), '')
+  await fs.writeFile(path.join(OUT, 'sitemap.xml'), sitemapXml(pages))
+  await fs.writeFile(path.join(OUT, 'llms.txt'), llmsTxt(pages))
 
   console.log(`Built ${pages.length} tutorials + landing → docs/`)
 }

@@ -1,0 +1,24 @@
+# Learn Robinhood Chain
+
+> Learn Robinhood Chain is a twelve-tutorial course for developers: read the chain with viem, price Stock Tokens, swap, take x402 payments in USDG, expose MCP tools and ship an agent. Built on the hoodchain TypeScript SDK and viem. Mainnet chain ID 4663, public RPC https://rpc.mainnet.chain.robinhood.com.
+
+## Tutorials
+
+- [01. What Robinhood Chain actually is](https://nirholas.github.io/learn-robinhood-chain/01-what-is-robinhood-chain/): Architecture, chain IDs, and what's real vs hype: the no-token fact, the US-person restriction, and permissionless deployment, all sourced. (10 min)
+- [02. Connect and read the chain in 5 minutes](https://nirholas.github.io/learn-robinhood-chain/02-connect-and-read/): Add the network to a wallet, get testnet funds, and make your first read against mainnet with viem. You get a real block number and gas price in your terminal. (5 min)
+- [03. Stock Tokens explained for developers](https://nirholas.github.io/learn-robinhood-chain/03-stock-tokens-explained/): ERC-20 + a Chainlink feed + ERC-8056 uiMultiplier(). The split/dividend trap, with a worked example showing the wrong and the right valuation. (12 min)
+- [04. Your first app: a live price ticker](https://nirholas.github.io/learn-robinhood-chain/04-live-price-ticker/): Build a terminal price ticker that streams multiplier-adjusted Chainlink quotes for any Stock Token, with staleness handling done right. (15 min)
+- [05. Portfolio tracker done right](https://nirholas.github.io/learn-robinhood-chain/05-portfolio-tracker/): Value any address's Stock Token holdings in one multicall, and understand exactly why a naive tracker reports the wrong number after a split. (15 min)
+- [06. Swapping on-chain: quotes, slippage, execution](https://nirholas.github.io/learn-robinhood-chain/06-swapping-on-chain/): Quote a Uniswap v3 swap across every fee tier, set slippage correctly, and execute on testnet, with a Stock Token eligibility sidebar. (20 min)
+- [07. Streaming the chain: launchpads + firehose](https://nirholas.github.io/learn-robinhood-chain/07-streaming-the-chain/): Watch NOXA and The Odyssey for new memecoin launches, then tap the raw sequencer firehose to see transactions ~100ms before they're queryable. (18 min)
+- [08. Sell your API for USDG with x402](https://nirholas.github.io/learn-robinhood-chain/08-sell-your-api-for-usdg/): Put a Stock Token data endpoint behind an HTTP 402 paywall settled in USDG, and take your first real on-chain payment, from zero to a paid request. (25 min)
+- [09. Give your AI agent chain access with MCP](https://nirholas.github.io/learn-robinhood-chain/09-ai-agent-chain-access/): Build a Model Context Protocol server that exposes Robinhood Chain reads as tools, then wire it into Claude Code, Claude Desktop, or Cursor, with a real transcript. (22 min)
+- [10. Build an autonomous trading agent](https://nirholas.github.io/learn-robinhood-chain/10-autonomous-trading-agent/): A paper-mode trading agent with a real strategy, hard spend caps, and a kill switch. Risk-first framing before a single dollar of real capital. (30 min)
+- [11. Launch a coin programmatically](https://nirholas.github.io/learn-robinhood-chain/11-launch-a-coin/): How Robinhood Chain's launchpads work, how to decode their events, and the responsible path to launching a token on testnet from code. (20 min)
+- [12. Ship it: deploy and go mainnet](https://nirholas.github.io/learn-robinhood-chain/12-ship-it/): Deploy your static app to Pages, your API to Cloud Run, and walk the going-mainnet checklist: funding, keys, spend caps, and monitoring. (18 min)
+
+## Source
+
+- [Repository](https://github.com/nirholas/learn-robinhood-chain): markdown in content/, generator in build.mjs
+- [AGENTS.md](https://github.com/nirholas/learn-robinhood-chain/blob/main/AGENTS.md)
+- [hoodchain SDK](https://github.com/nirholas/robinhood-chain-sdk)

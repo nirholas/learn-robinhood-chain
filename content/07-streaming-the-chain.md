@@ -61,6 +61,8 @@ Real result: **21 launches**, decoded correctly, first token address included. T
 
 :::warning The public RPC rate-limits wide scans
 Scanning a **million-block** window (`lookbackBlocks: 1_000_000n`) against the public RPC returned a real `429 Too Many Requests` from `eth_getLogs` during testing — even with `getRecentLaunches`'s built-in chunking (`chunkSize`, default 10,000 blocks per request). For anything beyond a rough "last hour or two" scan, use a dedicated RPC key (Tutorial 2) or narrow your chunk size further.
+
+The public RPC also rejects `eth_getLogs` ranges that are too wide for the query: more than 10,000,000 blocks for a single address (the error reads `query spans 11000000 blocks ... but only 10000000 are allowed`), and more than 100,000 blocks when a filter position carries several values. Either way it returns at most 10,000 logs per call. A full-history scan therefore has to walk the chain in windows instead of asking for block 0 to latest.
 :::
 
 ## The raw sequencer firehose

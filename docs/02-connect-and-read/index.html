@@ -4,13 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Connect and read the chain in 5 minutes · Learn Robinhood Chain</title>
-<meta name="description" content="Add the network to a wallet, get testnet funds, and make your first read against mainnet with viem — a real block number and gas price in your terminal.">
+<meta name="description" content="Add the network to a wallet, get testnet funds, and make your first read against mainnet with viem. You get a real block number and gas price in your terminal.">
 <meta property="og:title" content="Connect and read the chain in 5 minutes · Learn Robinhood Chain">
-<meta property="og:description" content="Add the network to a wallet, get testnet funds, and make your first read against mainnet with viem — a real block number and gas price in your terminal.">
+<meta property="og:description" content="Add the network to a wallet, get testnet funds, and make your first read against mainnet with viem. You get a real block number and gas price in your terminal.">
 <meta property="og:type" content="article">
 <meta name="theme-color" content="#0b0d10">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300c805'/%3E%3Cpath d='M9 22V10h4.4c2.6 0 4.2 1.4 4.2 3.7 0 1.7-.9 2.9-2.4 3.4l2.9 4.9h-2.8l-2.5-4.4h-1.4V22H9zm2.4-6.3h1.8c1.2 0 1.9-.6 1.9-1.7s-.7-1.7-1.9-1.7h-1.8v3.4z' fill='%23000'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/styles.css">
+<link rel="canonical" href="https://nirholas.github.io/learn-robinhood-chain/02-connect-and-read/">
+<meta property="og:url" content="https://nirholas.github.io/learn-robinhood-chain/02-connect-and-read/">
+<meta property="og:site_name" content="Learn Robinhood Chain">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Connect and read the chain in 5 minutes · Learn Robinhood Chain">
+<meta name="twitter:description" content="Add the network to a wallet, get testnet funds, and make your first read against mainnet with viem. You get a real block number and gas price in your terminal.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Connect and read the chain in 5 minutes","description":"Add the network to a wallet, get testnet funds, and make your first read against mainnet with viem. You get a real block number and gas price in your terminal.","url":"https://nirholas.github.io/learn-robinhood-chain/02-connect-and-read/","inLanguage":"en","proficiencyLevel":"Beginner","timeRequired":"PT5M","author":{"@type":"Person","name":"nirholas","url":"https://github.com/nirholas"},"isPartOf":{"@type":"Course","name":"Learn Robinhood Chain","url":"https://nirholas.github.io/learn-robinhood-chain/"}}</script>
 <link rel="stylesheet" href="../assets/hljs.css">
 </head>
 <body class="page-doc">
@@ -51,7 +58,7 @@
       </div>
     </header>
     <aside class="whatbuild"><p class="whatbuild-title">What you'll build</p><p>A tiny script that connects to Robinhood Chain and prints the live block height, chain ID, and gas price.</p></aside>
-    <aside class="prereq"><p class="prereq-title">Prerequisites</p><ul><li><a href="https://nodejs.org" target="_blank" rel="noopener noreferrer">Node.js</a> ≥ 20 and a terminal</li><li>Any code editor</li></ul></aside>
+    <aside class="prereq"><p class="prereq-title">Prerequisites</p><ul><li><a href="https://nodejs.org" target="_blank" rel="noopener noreferrer">Node.js</a> 22.20+ or 24.5+ and a terminal</li><li>Any code editor</li></ul></aside>
     <div class="doc-body"><p>Talk is cheap. In the next five minutes you&#39;ll connect to Robinhood Chain and pull real data off it — the current block height, the chain ID, and the gas price — with about fifteen lines of code. No wallet, no funds, no signup. Reads are free and public.</p>
 <h2 id="add-the-network-to-a-wallet-optional-60-seconds"><a class="anchor" href="#add-the-network-to-a-wallet-optional-60-seconds" aria-label="Link to this section">#</a>Add the network to a wallet (optional, 60 seconds)</h2><p>You don&#39;t need a wallet for reads, but if you want to poke around a block explorer with a browser wallet, add the network manually. In MetaMask: <strong>Settings → Networks → Add network → Add manually</strong>, then:</p>
 <figure class="code-block" data-lang="text"><figcaption><span class="code-lang">text</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></figcaption><pre><code class="hljs language-plaintext">Network name:     Robinhood Chain

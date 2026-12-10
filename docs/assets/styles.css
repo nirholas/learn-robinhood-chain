@@ -227,6 +227,12 @@ kbd {
 .progress-line { color: var(--fg-muted); font-size: 14px; margin: 8px 0 32px; }
 #progress-count { color: var(--accent-2); font-weight: 700; }
 
+.faq { margin: 24px 0 40px; }
+.faq .section-h { margin-bottom: 16px; }
+.faq-item { padding: 16px 18px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-elev); margin-bottom: 10px; }
+.faq-item h3 { margin: 0 0 6px; font-size: 16px; }
+.faq-item p { margin: 0; color: var(--fg-muted); font-size: 14.5px; }
+
 .curriculum-group { margin-bottom: 40px; }
 .curriculum-group-title {
   font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--fg-faint);

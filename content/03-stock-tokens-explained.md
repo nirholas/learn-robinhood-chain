@@ -6,7 +6,7 @@ A canonical Stock Token on Robinhood Chain is three things bolted together:
 
 1. **A plain ERC-20**, 18 decimals. `balanceOf`, `transfer`, `approve` — all the usual methods, nothing surprising.
 2. **A Chainlink price feed** — a separate contract, one per token, exposing `latestRoundData()` and answering with an **8-decimal** USD price.
-3. **An [ERC-8056](https://eips.ethereum.org/) `uiMultiplier()`** — a single function returning a `1e18`-scaled ratio that encodes every corporate action the underlying stock has had.
+3. **An [ERC-8056](https://eips.ethereum.org/EIPS/eip-8056) `uiMultiplier()`** — a single function returning a `1e18`-scaled ratio that encodes every corporate action the underlying stock has had.
 
 Every canonical Stock Token proxies to one shared `Stock` beacon contract, which is how the [hoodchain SDK](https://github.com/nirholas/robinhood-chain-sdk) verifies that an address is a *real* Stock Token and not a lookalike: it checks the EIP-1967 beacon slot points at that one shared beacon.
 

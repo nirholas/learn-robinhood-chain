@@ -11,6 +11,13 @@
 <meta name="theme-color" content="#0b0d10">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300c805'/%3E%3Cpath d='M9 22V10h4.4c2.6 0 4.2 1.4 4.2 3.7 0 1.7-.9 2.9-2.4 3.4l2.9 4.9h-2.8l-2.5-4.4h-1.4V22H9zm2.4-6.3h1.8c1.2 0 1.9-.6 1.9-1.7s-.7-1.7-1.9-1.7h-1.8v3.4z' fill='%23000'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/styles.css">
+<link rel="canonical" href="https://nirholas.github.io/learn-robinhood-chain/03-stock-tokens-explained/">
+<meta property="og:url" content="https://nirholas.github.io/learn-robinhood-chain/03-stock-tokens-explained/">
+<meta property="og:site_name" content="Learn Robinhood Chain">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Stock Tokens explained for developers · Learn Robinhood Chain">
+<meta name="twitter:description" content="ERC-20 + a Chainlink feed + ERC-8056 uiMultiplier(). The split/dividend trap, with a worked example showing the wrong and the right valuation.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Stock Tokens explained for developers","description":"ERC-20 + a Chainlink feed + ERC-8056 uiMultiplier(). The split/dividend trap, with a worked example showing the wrong and the right valuation.","url":"https://nirholas.github.io/learn-robinhood-chain/03-stock-tokens-explained/","inLanguage":"en","proficiencyLevel":"Beginner","timeRequired":"PT12M","author":{"@type":"Person","name":"nirholas","url":"https://github.com/nirholas"},"isPartOf":{"@type":"Course","name":"Learn Robinhood Chain","url":"https://nirholas.github.io/learn-robinhood-chain/"}}</script>
 <link rel="stylesheet" href="../assets/hljs.css">
 </head>
 <body class="page-doc">
@@ -57,7 +64,7 @@
 <ol>
 <li><strong>A plain ERC-20</strong>, 18 decimals. <code>balanceOf</code>, <code>transfer</code>, <code>approve</code> — all the usual methods, nothing surprising.</li>
 <li><strong>A Chainlink price feed</strong> — a separate contract, one per token, exposing <code>latestRoundData()</code> and answering with an <strong>8-decimal</strong> USD price.</li>
-<li><strong>An <a href="https://eips.ethereum.org/" target="_blank" rel="noopener noreferrer">ERC-8056</a> <code>uiMultiplier()</code></strong> — a single function returning a <code>1e18</code>-scaled ratio that encodes every corporate action the underlying stock has had.</li>
+<li><strong>An <a href="https://eips.ethereum.org/EIPS/eip-8056" target="_blank" rel="noopener noreferrer">ERC-8056</a> <code>uiMultiplier()</code></strong> — a single function returning a <code>1e18</code>-scaled ratio that encodes every corporate action the underlying stock has had.</li>
 </ol>
 <p>Every canonical Stock Token proxies to one shared <code>Stock</code> beacon contract, which is how the <a href="https://github.com/nirholas/robinhood-chain-sdk" target="_blank" rel="noopener noreferrer">hoodchain SDK</a> verifies that an address is a <em>real</em> Stock Token and not a lookalike: it checks the EIP-1967 beacon slot points at that one shared beacon.</p>
 <h2 id="the-multiplier-and-why-it-exists"><a class="anchor" href="#the-multiplier-and-why-it-exists" aria-label="Link to this section">#</a>The multiplier, and why it exists</h2><p>Stocks split. They pay dividends. A traditional token would handle a 2-for-1 split by <em>rebasing</em> — doubling everyone&#39;s balance overnight. Rebasing tokens are notoriously hostile to integrators: your cached balances silently go wrong, and every DeFi protocol that holds the token has to special-case it.</p>

@@ -3,14 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Learn Robinhood Chain — From zero to shipping an autonomous agent on Robinhood Chain.</title>
-<meta name="description" content="From zero to shipping an autonomous agent on Robinhood Chain. Twelve on-chain-verified tutorials for building on Robinhood Chain (chain ID 4663).">
-<meta property="og:title" content="Learn Robinhood Chain — From zero to shipping an autonomous agent on Robinhood Chain.">
-<meta property="og:description" content="From zero to shipping an autonomous agent on Robinhood Chain. Twelve on-chain-verified tutorials for building on Robinhood Chain (chain ID 4663).">
-<meta property="og:type" content="article">
+<title>Learn Robinhood Chain: build on chain ID 4663, from a first RPC read to an autonomous agent</title>
+<meta name="description" content="Learn Robinhood Chain is a twelve-tutorial course for developers: read the chain with viem, price Stock Tokens, swap, take x402 payments in USDG, expose MCP tools and ship an agent.">
+<meta property="og:title" content="Learn Robinhood Chain: build on chain ID 4663, from a first RPC read to an autonomous agent">
+<meta property="og:description" content="Learn Robinhood Chain is a twelve-tutorial course for developers: read the chain with viem, price Stock Tokens, swap, take x402 payments in USDG, expose MCP tools and ship an agent.">
+<meta property="og:type" content="website">
 <meta name="theme-color" content="#0b0d10">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300c805'/%3E%3Cpath d='M9 22V10h4.4c2.6 0 4.2 1.4 4.2 3.7 0 1.7-.9 2.9-2.4 3.4l2.9 4.9h-2.8l-2.5-4.4h-1.4V22H9zm2.4-6.3h1.8c1.2 0 1.9-.6 1.9-1.7s-.7-1.7-1.9-1.7h-1.8v3.4z' fill='%23000'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/styles.css">
+<link rel="canonical" href="https://nirholas.github.io/learn-robinhood-chain/">
+<meta property="og:url" content="https://nirholas.github.io/learn-robinhood-chain/">
+<meta property="og:site_name" content="Learn Robinhood Chain">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Learn Robinhood Chain: build on chain ID 4663, from a first RPC read to an autonomous agent">
+<meta name="twitter:description" content="Learn Robinhood Chain is a twelve-tutorial course for developers: read the chain with viem, price Stock Tokens, swap, take x402 payments in USDG, expose MCP tools and ship an agent.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Learn Robinhood Chain","description":"Learn Robinhood Chain is a twelve-tutorial course for developers: read the chain with viem, price Stock Tokens, swap, take x402 payments in USDG, expose MCP tools and ship an agent.","url":"https://nirholas.github.io/learn-robinhood-chain/","inLanguage":"en","provider":{"@type":"Person","name":"nirholas","url":"https://github.com/nirholas"},"hasPart":[{"@type":"TechArticle","headline":"What Robinhood Chain actually is","url":"https://nirholas.github.io/learn-robinhood-chain/01-what-is-robinhood-chain/"},{"@type":"TechArticle","headline":"Connect and read the chain in 5 minutes","url":"https://nirholas.github.io/learn-robinhood-chain/02-connect-and-read/"},{"@type":"TechArticle","headline":"Stock Tokens explained for developers","url":"https://nirholas.github.io/learn-robinhood-chain/03-stock-tokens-explained/"},{"@type":"TechArticle","headline":"Your first app: a live price ticker","url":"https://nirholas.github.io/learn-robinhood-chain/04-live-price-ticker/"},{"@type":"TechArticle","headline":"Portfolio tracker done right","url":"https://nirholas.github.io/learn-robinhood-chain/05-portfolio-tracker/"},{"@type":"TechArticle","headline":"Swapping on-chain: quotes, slippage, execution","url":"https://nirholas.github.io/learn-robinhood-chain/06-swapping-on-chain/"},{"@type":"TechArticle","headline":"Streaming the chain: launchpads + firehose","url":"https://nirholas.github.io/learn-robinhood-chain/07-streaming-the-chain/"},{"@type":"TechArticle","headline":"Sell your API for USDG with x402","url":"https://nirholas.github.io/learn-robinhood-chain/08-sell-your-api-for-usdg/"},{"@type":"TechArticle","headline":"Give your AI agent chain access with MCP","url":"https://nirholas.github.io/learn-robinhood-chain/09-ai-agent-chain-access/"},{"@type":"TechArticle","headline":"Build an autonomous trading agent","url":"https://nirholas.github.io/learn-robinhood-chain/10-autonomous-trading-agent/"},{"@type":"TechArticle","headline":"Launch a coin programmatically","url":"https://nirholas.github.io/learn-robinhood-chain/11-launch-a-coin/"},{"@type":"TechArticle","headline":"Ship it: deploy and go mainnet","url":"https://nirholas.github.io/learn-robinhood-chain/12-ship-it/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is Learn Robinhood Chain?","acceptedAnswer":{"@type":"Answer","text":"A static course of twelve tutorials for developers building on Robinhood Chain (chain ID 4663). It starts with a first RPC read and ends with a deployed autonomous agent. Every tutorial is built on the open-source hoodchain TypeScript SDK and viem."}},{"@type":"Question","name":"Do I need a wallet or any funds to follow it?","acceptedAnswer":{"@type":"Answer","text":"No for reading the chain. Tutorials 6, 8, 10 and 11 have a write step and need a wallet you control, and testnet funds are enough. No mainnet capital is required to complete the course."}},{"@type":"Question","name":"Which Node.js version does it need?","acceptedAnswer":{"@type":"Answer","text":"Node.js 22.20 or newer, or 24.5 or newer. That is the engines range this repository declares. The published hoodchain SDK itself declares Node 20 or newer, and Tutorial 7 notes that the sequencer firehose needs the global WebSocket on Node 22 or the ws package on older Node."}},{"@type":"Question","name":"What are the Robinhood Chain network details?","acceptedAnswer":{"@type":"Answer","text":"Mainnet is chain ID 4663 with public RPC https://rpc.mainnet.chain.robinhood.com. Testnet is chain ID 46630 with public RPC https://rpc.testnet.chain.robinhood.com. Tutorial 2 shows how to add either network to a wallet."}},{"@type":"Question","name":"Are the code samples tested?","acceptedAnswer":{"@type":"Answer","text":"The samples were run against Robinhood Chain before they were written down, and output blocks are real captures. Where something could not be verified, for example a testnet write blocked on the browser-gated faucet, the tutorial says so and gives the reason."}},{"@type":"Question","name":"Does the site load anything from a CDN?","acceptedAnswer":{"@type":"Answer","text":"No. The markdown renderer and syntax highlighter run at build time only. The pages ship hand-written CSS and vanilla JavaScript, and search runs offline against a build-time index. The landing page ticker makes JSON-RPC calls from your browser to the public RPC."}}]}</script>
 
 </head>
 <body class="page-home">
@@ -42,7 +50,7 @@
     <div class="hero-inner">
       <p class="eyebrow">Chain ID 4663 · Arbitrum Orbit L2 · ETH gas · ~100ms blocks</p>
       <h1>Build on <span class="grad">Robinhood Chain</span>.</h1>
-      <p class="lede">From zero to shipping an autonomous agent on Robinhood Chain. Twelve tutorials, each performed on-chain, from your first RPC read to a live autonomous agent — built on the open-source <a href="https://github.com/nirholas/robinhood-chain-sdk">hoodchain</a> SDK.</p>
+      <p class="lede">From zero to shipping an autonomous agent on Robinhood Chain. Twelve tutorials, each performed on-chain, from your first RPC read to a live autonomous agent, built on the open-source <a href="https://github.com/nirholas/robinhood-chain-sdk">hoodchain</a> SDK.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="01-what-is-robinhood-chain/">Start learning</a>
         <a class="btn btn-ghost" href="04-live-price-ticker/">Jump to code</a>
@@ -71,7 +79,7 @@
           <span class="tut-card-check" aria-hidden="true"></span>
           <span class="tut-card-body">
             <span class="tut-card-title">What Robinhood Chain actually is</span>
-            <span class="tut-card-desc">Architecture, chain IDs, and what's real vs hype — the no-token fact, the US-person restriction, and permissionless deployment, all sourced.</span>
+            <span class="tut-card-desc">Architecture, chain IDs, and what's real vs hype: the no-token fact, the US-person restriction, and permissionless deployment, all sourced.</span>
             <span class="tut-card-time">10 min</span>
           </span>
         </a><a class="tut-card" href="02-connect-and-read/" data-slug="02-connect-and-read">
@@ -79,7 +87,7 @@
           <span class="tut-card-check" aria-hidden="true"></span>
           <span class="tut-card-body">
             <span class="tut-card-title">Connect and read the chain in 5 minutes</span>
-            <span class="tut-card-desc">Add the network to a wallet, get testnet funds, and make your first read against mainnet with viem — a real block number and gas price in your terminal.</span>
+            <span class="tut-card-desc">Add the network to a wallet, get testnet funds, and make your first read against mainnet with viem. You get a real block number and gas price in your terminal.</span>
             <span class="tut-card-time">5 min</span>
           </span>
         </a><a class="tut-card" href="03-stock-tokens-explained/" data-slug="03-stock-tokens-explained">
@@ -109,7 +117,7 @@
           <span class="tut-card-check" aria-hidden="true"></span>
           <span class="tut-card-body">
             <span class="tut-card-title">Portfolio tracker done right</span>
-            <span class="tut-card-desc">Value any address's Stock Token holdings in one multicall — and understand exactly why a naive tracker reports the wrong number after a split.</span>
+            <span class="tut-card-desc">Value any address's Stock Token holdings in one multicall, and understand exactly why a naive tracker reports the wrong number after a split.</span>
             <span class="tut-card-time">15 min</span>
           </span>
         </a><a class="tut-card" href="06-swapping-on-chain/" data-slug="06-swapping-on-chain">
@@ -117,7 +125,7 @@
           <span class="tut-card-check" aria-hidden="true"></span>
           <span class="tut-card-body">
             <span class="tut-card-title">Swapping on-chain: quotes, slippage, execution</span>
-            <span class="tut-card-desc">Quote a Uniswap v3 swap across every fee tier, set slippage correctly, and execute on testnet — with a Stock Token eligibility sidebar.</span>
+            <span class="tut-card-desc">Quote a Uniswap v3 swap across every fee tier, set slippage correctly, and execute on testnet, with a Stock Token eligibility sidebar.</span>
             <span class="tut-card-time">20 min</span>
           </span>
         </a><a class="tut-card" href="07-streaming-the-chain/" data-slug="07-streaming-the-chain">
@@ -139,7 +147,7 @@
           <span class="tut-card-check" aria-hidden="true"></span>
           <span class="tut-card-body">
             <span class="tut-card-title">Sell your API for USDG with x402</span>
-            <span class="tut-card-desc">Put a Stock Token data endpoint behind an HTTP 402 paywall settled in USDG, and take your first real on-chain payment — from zero to a paid request.</span>
+            <span class="tut-card-desc">Put a Stock Token data endpoint behind an HTTP 402 paywall settled in USDG, and take your first real on-chain payment, from zero to a paid request.</span>
             <span class="tut-card-time">25 min</span>
           </span>
         </a><a class="tut-card" href="09-ai-agent-chain-access/" data-slug="09-ai-agent-chain-access">
@@ -147,7 +155,7 @@
           <span class="tut-card-check" aria-hidden="true"></span>
           <span class="tut-card-body">
             <span class="tut-card-title">Give your AI agent chain access with MCP</span>
-            <span class="tut-card-desc">Build a Model Context Protocol server that exposes Robinhood Chain reads as tools, then wire it into Claude Code, Claude Desktop, or Cursor — with a real transcript.</span>
+            <span class="tut-card-desc">Build a Model Context Protocol server that exposes Robinhood Chain reads as tools, then wire it into Claude Code, Claude Desktop, or Cursor, with a real transcript.</span>
             <span class="tut-card-time">22 min</span>
           </span>
         </a><a class="tut-card" href="10-autonomous-trading-agent/" data-slug="10-autonomous-trading-agent">
@@ -155,7 +163,7 @@
           <span class="tut-card-check" aria-hidden="true"></span>
           <span class="tut-card-body">
             <span class="tut-card-title">Build an autonomous trading agent</span>
-            <span class="tut-card-desc">A paper-mode trading agent with a real strategy, hard spend caps, and a kill switch — risk-first framing before a single lira of real capital.</span>
+            <span class="tut-card-desc">A paper-mode trading agent with a real strategy, hard spend caps, and a kill switch. Risk-first framing before a single dollar of real capital.</span>
             <span class="tut-card-time">30 min</span>
           </span>
         </a><a class="tut-card" href="11-launch-a-coin/" data-slug="11-launch-a-coin">
@@ -184,6 +192,15 @@
       </div>
     </section>
   </div>
+  <section class="faq" id="faq" aria-labelledby="faq-h">
+    <h2 class="section-h" id="faq-h">Frequently asked questions</h2>
+    <div class="faq-item"><h3>What is Learn Robinhood Chain?</h3><p>A static course of twelve tutorials for developers building on Robinhood Chain (chain ID 4663). It starts with a first RPC read and ends with a deployed autonomous agent. Every tutorial is built on the open-source hoodchain TypeScript SDK and viem.</p></div>
+    <div class="faq-item"><h3>Do I need a wallet or any funds to follow it?</h3><p>No for reading the chain. Tutorials 6, 8, 10 and 11 have a write step and need a wallet you control, and testnet funds are enough. No mainnet capital is required to complete the course.</p></div>
+    <div class="faq-item"><h3>Which Node.js version does it need?</h3><p>Node.js 22.20 or newer, or 24.5 or newer. That is the engines range this repository declares. The published hoodchain SDK itself declares Node 20 or newer, and Tutorial 7 notes that the sequencer firehose needs the global WebSocket on Node 22 or the ws package on older Node.</p></div>
+    <div class="faq-item"><h3>What are the Robinhood Chain network details?</h3><p>Mainnet is chain ID 4663 with public RPC https://rpc.mainnet.chain.robinhood.com. Testnet is chain ID 46630 with public RPC https://rpc.testnet.chain.robinhood.com. Tutorial 2 shows how to add either network to a wallet.</p></div>
+    <div class="faq-item"><h3>Are the code samples tested?</h3><p>The samples were run against Robinhood Chain before they were written down, and output blocks are real captures. Where something could not be verified, for example a testnet write blocked on the browser-gated faucet, the tutorial says so and gives the reason.</p></div>
+    <div class="faq-item"><h3>Does the site load anything from a CDN?</h3><p>No. The markdown renderer and syntax highlighter run at build time only. The pages ship hand-written CSS and vanilla JavaScript, and search runs offline against a build-time index. The landing page ticker makes JSON-RPC calls from your browser to the public RPC.</p></div>
+  </section>
   <footer class="site-footer">
     <p>Built by <a href="https://x.com/nichxbt" target="_blank" rel="noopener noreferrer">nirholas</a> · <a href="https://three.ws" target="_blank" rel="noopener noreferrer">three.ws</a></p>
     <p class="disclaimer">Educational material. Stock Tokens are tokenized debt securities (issuer: Robinhood Assets (Jersey) Ltd) and may not be offered, sold, or delivered to US persons. Nothing here is financial advice.</p>
