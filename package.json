@@ -25,7 +25,7 @@
   "author": "nirholas (https://x.com/nichxbt)",
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": "^22.20.0 || >=24.5.0"
   },
   "scripts": {
     "build": "node build.mjs",
